@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Customers and content — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css">
+</head><body class="adm">
+<header class="bar"><b>Customers and website content</b><span><a href="index.html">Dashboard</a> <a href="orders.html">Orders</a> <a href="manage.html">Manage</a> <a href="reports.html">Reports</a> <a href="../index.html">View shop</a></span></header>
+<main class="wrap">
+  <nav class="tabs" id="tabs"><button data-t="customers">Customers</button><button data-t="reviews">Reviews</button><button data-t="messages">Contact messages</button><button data-t="pages" class="su">Pages</button><button data-t="subs" class="su">Newsletter</button></nav>
+  <p id="msg" class="msg" role="alert"></p>
+  <section id="t-customers" hidden><form id="cForm" class="mgrform"><input id="c-q" placeholder="Search name, email or phone"><button class="btn">Search</button></form><table class="tbl" id="cTable"></table></section>
+  <section id="t-reviews" hidden><select id="rv-status"><option value="pending">Waiting for approval</option><option value="approved">Approved</option><option value="all">All</option></select><table class="tbl" id="rvTable"></table></section>
+  <section id="t-messages" hidden><table class="tbl" id="mTable"></table></section>
+  <section id="t-pages" hidden><p class="msg ok">These pages appear on the website (footer links). The starter text is only a placeholder: replace it with your own before launch.</p><select id="pg-pick"></select>
+    <form id="pgForm" class="cform" style="max-width:none"><input id="pg-title" placeholder="Title" required><textarea id="pg-body" rows="14" placeholder="Text (leave a blank line between paragraphs)" required></textarea><button class="btn">Save page</button></form></section>
+  <section id="t-subs" hidden><p class="msg ok">People who subscribed through the website footer.</p><button class="btn" id="subCsv">Download list (CSV)</button></section>
+</main>
+<script src="../js/config.js"></script><script src="../js/api.js"></script><script src="ui.js"></script><script src="storefront.js"></script>
+</body></html>

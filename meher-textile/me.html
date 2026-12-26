@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>My account — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/admin.css">
+</head><body>
+<header><div class="nav"><div class="left"><a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="34"> Meher</a></div><div></div><div class="right"><a class="icon-btn" href="cart.html">Bag</a><button class="icon-btn" id="logout">Sign out</button></div></div></header>
+<main class="wrap" style="padding:24px 20px 48px">
+  <nav class="tabs" id="tabs"><button data-t="profile">Profile</button><button data-t="addresses">Addresses</button><button data-t="measurements">Measurements</button><button data-t="orders">Orders</button><button data-t="returns">Returns</button><button data-t="wishlist">Wishlist</button><button data-t="coupons">Coupons</button><button data-t="payments">Payments</button><button data-t="notifications">Notifications</button></nav>
+  <p id="msg" class="msg" role="alert"></p>
+
+  <section id="t-profile" hidden><h2>Profile</h2><p id="verifyLine" class="msg ok"></p>
+    <form id="nameForm" class="mgrform"><input id="p-name" placeholder="Full name" required><button class="btn">Save name</button></form>
+    <h2>Email or mobile</h2>
+    <form id="contactForm" class="mgrform"><select id="c-kind"><option value="email">Email</option><option value="phone">Mobile</option></select><input id="c-val" placeholder="New value" required><button class="btn">Send code</button></form>
+    <form id="codeForm" class="mgrform"><input id="cv-code" inputmode="numeric" maxlength="6" placeholder="Code you received" required><button class="btn">Verify</button></form>
+    <h2>Notifications and consent</h2>
+    <p><b>How may we reach you?</b> <label><input type="checkbox" id="k-email"> Email</label> <label><input type="checkbox" id="k-sms"> SMS</label> <label><input type="checkbox" id="k-wa"> WhatsApp</label> <label><input type="checkbox" id="k-push"> Browser notifications</label> <small>(WhatsApp only if you tick it. Browser notifications are not available yet.)</small></p>
+    <p><label><input type="checkbox" id="k-mkt"> Send me offers and coupon announcements</label></p><p><label><input type="checkbox" id="k-alert"> Allow price-drop and back-in-stock alerts</label></p>
+    <h2>Password</h2><form id="pwForm" class="mgrform"><input id="pw-cur" type="password" placeholder="Current password" required autocomplete="current-password"><input id="pw-new" type="password" placeholder="New password" required autocomplete="new-password"><button class="btn">Change password</button></form></section>
+
+  <section id="t-addresses" hidden><h2>Saved addresses</h2>
+    <form id="addrForm" class="mgrform"><input id="a-label" placeholder="Label (Home, Office)"><input id="a-l1" placeholder="Address line 1" required><input id="a-l2" placeholder="Line 2"><input id="a-city" placeholder="City" required><input id="a-state" placeholder="State" required><input id="a-pin" placeholder="PIN code" maxlength="6" required><button class="btn">Save address</button></form>
+    <table class="tbl" id="addrTable"></table></section>
+
+  <section id="t-measurements" hidden><h2>Saved measurements (inches)</h2>
+    <form id="meaForm" class="mgrform"><input id="m-name" placeholder="Profile name e.g. My shirt" required><select id="m-type"><option value="top">Shirt / top</option><option value="bottom">Trousers / bottom</option></select>
+      <select id="m-fit"><option>Slim</option><option selected>Regular</option><option>Relaxed</option></select></form>
+    <form id="meaFields" class="mgrform"></form><table class="tbl" id="meaTable"></table></section>
+
+  <section id="t-orders" hidden><h2>Orders</h2><select id="o-view"><option value="all">All orders</option><option value="active">Active</option><option value="cancelled">Cancelled</option></select>
+    <table class="tbl" id="ordTable"></table><div id="ordDetail"></div></section>
+  <section id="t-returns" hidden><h2>Returns, replacements and refunds</h2><p id="retPolicy" class="msg ok"></p><table class="tbl" id="retTable"></table></section>
+  <section id="t-wishlist" hidden><h2>Wishlist</h2><table class="tbl" id="wishTable"></table></section>
+  <section id="t-coupons" hidden><h2>Available coupons</h2><div id="refBox"></div>
+    <h2>Gift voucher</h2><form id="vForm" class="mgrform"><input id="v-code" placeholder="Gift voucher code" required><button class="btn">Check balance</button></form><p id="vMsg" class="msg ok"></p>
+    <p class="msg ok">To use a voucher or coupon, type its code in the bag before you pay.</p><h2>Coupons</h2><table class="tbl" id="coupTable"></table></section>
+  <section id="t-payments" hidden><h2>Payment history</h2><table class="tbl" id="payTable"></table></section>
+  <section id="t-notifications" hidden><h2>Notifications</h2><button class="btn" id="readAll">Mark all read</button><table class="tbl" id="noteTable"></table></section>
+</main>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/me.js"></script>
+</body></html>

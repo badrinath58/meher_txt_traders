@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /me.html
+Disallow: /cart.html
+Disallow: /account.html
+Disallow: /payment-result.html
+Allow: /
+
+# Replace with your real domain:
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

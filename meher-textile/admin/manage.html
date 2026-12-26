@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Manage — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css">
+</head><body class="adm">
+<header class="bar"><b>Manage</b><span><a href="index.html">Dashboard</a> <a href="storefront.html">Customers &amp; content</a> <a href="../index.html">View shop</a></span></header>
+<main class="wrap">
+  <nav class="tabs" id="tabs"><button data-t="products">Products</button><button data-t="stock">Stock</button><button data-t="raw">Raw materials</button><button data-t="merchants">Merchants</button><button data-t="banners">Banners</button></nav>
+  <p id="msg" class="msg" role="alert"></p>
+
+  <section id="t-products" hidden>
+    <h2>Add product</h2>
+    <form id="prodForm" class="mgrform">
+      <input id="p-sku" placeholder="SKU e.g. SH-001" required><input id="p-name" placeholder="Product name" required>
+      <select id="p-cat" required></select><input id="p-mrp" type="number" step="0.01" placeholder="MRP" required><input id="p-price" type="number" step="0.01" placeholder="Selling price" required>
+      <input id="p-gst" type="number" step="0.01" placeholder="GST % (optional)"><input id="p-colors" placeholder="Colours: Sand:#C9B79C, Navy:#1F2A44" required>
+      <input id="p-sizes" placeholder="Sizes: S,M,L,XL" required><input id="p-qty" type="number" min="0" placeholder="Opening qty per variant" required><input id="p-cost" type="number" step="0.01" placeholder="Cost price" required>
+      <input id="p-brand" placeholder="Brand (optional)"><input id="p-tags" placeholder="Homepage tags: new, offer, trend, best"><input id="p-desc" placeholder="Description">
+      <button class="btn">Add product</button>
+    </form>
+    <h2>Add product photo</h2>
+    <form id="imgForm" class="mgrform">
+      <select id="i-prod"></select><input id="i-color" placeholder="Colour (blank = all)"><select id="i-view"><option>front</option><option>back</option><option>side</option><option>fabric</option><option>other</option></select>
+      <input id="i-url" placeholder="https:// image address"><input id="i-file" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn">Add photo</button>
+    </form>
+    <p class="msg ok">Choose a file to upload (needs cloud storage configured) or paste an https:// address.</p>
+    <h2>Edit a product</h2><p class="msg ok" id="editHint">Click "Edit" on a product in the list below.</p>
+    <form id="editForm" class="mgrform" hidden><input id="ed-name" placeholder="Name" required><input id="ed-desc" placeholder="Description"><input id="ed-mrp" type="number" step="0.01" placeholder="MRP" required><input id="ed-price" type="number" step="0.01" placeholder="Selling price" required>
+      <input id="ed-gst" type="number" step="0.01" placeholder="GST %"><input id="ed-brand" placeholder="Brand"><input id="ed-tags" placeholder="Homepage tags: new, offer, trend, best, featured"><button class="btn">Save changes</button></form>
+    <div id="variantBox" hidden><table class="tbl" id="varTable"></table><h3>Photos</h3><table class="tbl" id="imgTable"></table>
+      <form id="varForm" class="mgrform"><input id="vr-color" placeholder="New colour" required><input id="vr-hex" placeholder="#RRGGBB" required><input id="vr-size" placeholder="Size" required><input id="vr-qty" type="number" min="0" placeholder="Opening qty" required><input id="vr-cost" type="number" step="0.01" placeholder="Cost price" required><button class="btn">Add colour/size</button></form></div>
+    <table class="tbl" id="prodTable"></table>
+    <h2>Categories</h2><form id="catForm" class="mgrform"><input id="ct-name" placeholder="Category name" required><select id="ct-parent"></select><button class="btn">Add category</button></form><table class="tbl" id="catTable"></table>
+  </section>
+
+  <section id="t-stock" hidden>
+    <h2>Finished garment stock</h2><p id="valuation" class="msg ok"></p>
+    <form id="adjForm" class="mgrform"><select id="a-var"></select><select id="a-type"><option value="adjustment">Adjustment</option><option value="damaged">Damaged</option><option value="return">Customer return</option></select>
+      <input id="a-change" type="number" placeholder="+ or - quantity" required><input id="a-note" placeholder="Reason" required><button class="btn">Record</button></form>
+    <table class="tbl" id="stockTable"></table><h2>History</h2><table class="tbl" id="histTable"></table>
+  </section>
+
+  <section id="t-raw" hidden>
+    <h2>Raw materials</h2>
+    <form id="rawForm" class="mgrform"><input id="r-sku" placeholder="SKU" required><input id="r-name" placeholder="Name" required>
+      <select id="r-cat"><option>fabric</option><option>button</option><option>zipper</option><option>thread</option><option>packaging</option><option>other</option></select>
+      <input id="r-unit" placeholder="Unit (metre, piece)" required><input id="r-qty" type="number" step="0.001" placeholder="Opening qty"><input id="r-price" type="number" step="0.01" placeholder="Purchase price">
+      <input id="r-th" type="number" step="0.001" placeholder="Reorder threshold"><input id="r-loc" placeholder="Storage location"><button class="btn">Add item</button></form>
+    <table class="tbl" id="rawTable"></table>
+  </section>
+
+  <section id="t-merchants" hidden>
+    <h2>Merchants</h2>
+    <form id="merForm" class="mgrform"><input id="m-name" placeholder="Merchant name" required><input id="m-biz" placeholder="Business name"><input id="m-phone" placeholder="Phone (10 digits)">
+      <input id="m-email" placeholder="Email"><input id="m-gst" placeholder="GSTIN"><input id="m-addr" placeholder="Address"><button class="btn">Add merchant</button></form>
+    <table class="tbl" id="merTable"></table><div id="merDetail"></div>
+    <h2>Record incoming goods</h2>
+    <form id="purForm" class="mgrform"><select id="u-mer"></select><input id="u-inv" placeholder="Invoice no." required><input id="u-date" type="date" required>
+      <select id="u-kind"><option value="raw">Raw material</option><option value="var">Garment variant</option></select><select id="u-item"></select>
+      <input id="u-qty" type="number" step="0.001" placeholder="Qty received" required><input id="u-price" type="number" step="0.01" placeholder="Unit price" required><label>Invoice file (optional, PDF/JPG/PNG) <input id="u-file" type="file" accept="application/pdf,image/jpeg,image/png"></label><button class="btn">Record purchase</button></form>
+    <table class="tbl" id="purTable"></table>
+    <h2>Pay a merchant</h2>
+    <form id="payForm" class="mgrform"><select id="y-mer"></select><input id="y-amt" type="number" step="0.01" placeholder="Amount" required><input id="y-date" type="date" required>
+      <input id="y-method" placeholder="Method (UPI, bank)"><input id="y-ref" placeholder="Transaction ref"><button class="btn">Record payment</button></form>
+  </section>
+
+  <section id="t-banners" hidden>
+    <h2>Homepage banners</h2>
+    <form id="banForm" class="mgrform"><input id="b-title" placeholder="Title" required><input id="b-sub" placeholder="Subtitle"><input id="b-link" placeholder="Link (optional)">
+      <label>Starts <input id="b-start" type="datetime-local"></label><label>Ends <input id="b-end" type="datetime-local"></label><button class="btn">Add banner</button></form>
+    <table class="tbl" id="banTable"></table>
+  </section>
+</main>
+<script src="../js/config.js"></script><script src="../js/api.js"></script><script src="manage.js"></script>
+</body></html>

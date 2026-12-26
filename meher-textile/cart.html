@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Your bag — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/admin.css"><link rel="stylesheet" href="css/cart.css">
+</head><body>
+<header><div class="nav"><div class="left"><a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="34"> Meher</a></div><div></div><div class="right"><a class="icon-btn" href="me.html">Account</a><a class="icon-btn" href="index.html">Shop</a></div></div></header>
+<main class="wrap cartpage">
+  <h1>Your bag</h1><p id="msg" class="msg" role="alert"></p>
+  <div id="empty" hidden><p>Your bag is empty.</p><a class="btn" href="index.html">Continue shopping</a></div>
+  <div id="checkout" class="cols" hidden>
+    <div>
+      <h2>1. Items</h2><table class="tbl" id="lines"></table>
+      <h2>2. Delivery address</h2><select id="addr"></select> <a href="me.html#addresses" class="small">Add or edit addresses</a>
+      <h2>3. Coupon</h2><div class="row"><input id="coupon" placeholder="Coupon code"><button class="btn ghost" id="applyCoupon">Apply</button></div>
+      <h2>4. Payment</h2><div id="payOpts"></div>
+      <div id="mtmNote" hidden class="policy"><p id="mtmText" class="msg ok"></p><label><input type="checkbox" id="mtmOk"> I understand made-to-measure items are stitched for me and follow the separate return and alteration policy.</label></div>
+    </div>
+    <aside class="sum"><h2>Order summary</h2><div id="totals"></div><button class="btn" id="place">Place order</button></aside>
+  </div>
+  <div id="pay" hidden class="sum"><h2>Complete payment</h2><p id="payInfo"></p>
+    <p class="msg ok">Simulated payment for development. No real money moves, and real PhonePe payment arrives in Phase 7.</p>
+    <button class="btn" id="paySuccess">Simulate successful payment</button> <button class="btn ghost" id="payFail">Simulate failed payment</button></div>
+  <div id="done" hidden class="sum"><h2>Thank you!</h2><p id="doneInfo"></p><a class="btn" href="me.html#orders">View my orders</a></div>
+</main>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/cart.js"></script>
+</body></html>

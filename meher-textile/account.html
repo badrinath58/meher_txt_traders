@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your account — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/admin.css">
+</head><body>
+<header><div class="nav"><div class="left"><a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="34"> Meher</a></div><div></div><div class="right"><a class="icon-btn" href="index.html">Home</a></div></div></header>
+<main class="login" style="background:var(--ivory)">
+  <h1 id="title">Sign in</h1>
+  <p id="hint" class="msg ok"></p>
+  <!-- Every form is hidden except the one for the current step -->
+  <form id="f-login"><label>Email <input id="l-email" type="email" required autocomplete="username"></label>
+    <label>Password <input id="l-pass" type="password" required autocomplete="current-password"></label><button class="btn">Sign in</button>
+    <p><a href="#" data-go="register">Create account</a> · <a href="#" data-go="forgot">Forgot password</a></p></form>
+  <form id="f-register" hidden><label>Full name <input id="r-name" required></label><label>Email <input id="r-email" type="email" required></label>
+    <label>Mobile (10 digits) <input id="r-phone" inputmode="numeric" maxlength="10" required></label>
+    <label>Password (8+, letters and numbers) <input id="r-pass" type="password" required autocomplete="new-password"></label>
+    <label>Friend's referral code (optional) <input id="r-ref" maxlength="12" autocomplete="off"></label>
+    <label style="display:flex;gap:8px"><input id="r-consent" type="checkbox" style="width:auto"> Send me offers (optional)</label>
+    <button class="btn">Create account</button><p><a href="#" data-go="login">Back to sign in</a></p></form>
+  <form id="f-verify" hidden><label>Email code <input id="v-email" inputmode="numeric" maxlength="6"></label>
+    <label>Mobile code <input id="v-phone" inputmode="numeric" maxlength="6"></label><button class="btn">Verify</button>
+    <p><a href="#" data-go="login">Skip to sign in</a></p></form>
+  <form id="f-forgot" hidden><label>Email <input id="fg-email" type="email" required></label><button class="btn">Send reset code</button>
+    <p><a href="#" data-go="login">Back</a></p></form>
+  <form id="f-reset" hidden><label>Code <input id="rs-code" inputmode="numeric" maxlength="6" required></label>
+    <label>New password <input id="rs-pass" type="password" required autocomplete="new-password"></label><button class="btn">Set new password</button></form>
+  <div id="f-in" hidden><p id="who"></p><p class="msg ok">Orders, wishlist and saved measurements arrive in Phase 6.</p><button class="btn" id="logout">Sign out</button></div>
+  <p id="msg" class="msg" role="alert"></p>
+</main>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/account.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Returns and refunds — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css">
+</head><body class="adm">
+<header class="bar"><b>Returns, refunds and messages</b><span><a href="index.html">Dashboard</a> <a href="orders.html">Orders</a> <a href="manage.html">Manage</a> <a href="people.html">People</a> <a href="storefront.html">Customers &amp; content</a> <a href="../index.html">View shop</a></span></header>
+<main class="wrap">
+  <nav class="tabs" id="tabs"><button data-t="returns">Returns</button><button data-t="refunds">Refunds</button><button data-t="review">Payments to review</button><button data-t="messages">Message log</button></nav>
+  <p id="msg" class="msg" role="alert"></p>
+  <section id="t-returns" hidden><select id="rs"><option value="">All requests</option><option>submitted</option><option>under_review</option><option>approved</option><option>pickup_scheduled</option><option>received</option><option>inspected</option><option>completed</option><option>rejected</option></select>
+    <table class="tbl" id="retTable"></table><div id="detail"></div></section>
+  <section id="t-refunds" hidden><p class="msg ok">Online refunds go back through PhonePe. Cash-on-delivery refunds are paid by you (bank or UPI): then record the reference here.</p><table class="tbl" id="refTable"></table></section>
+  <section id="t-review" hidden><p class="msg ok">Late, duplicate or mismatched online payments. A duplicate or late payment can be refunded in full.</p><table class="tbl" id="revTable"></table></section>
+  <section id="t-messages" hidden><p class="msg ok">Every message is written here first. "simulated" = mock mode (nothing really sent), "sent" = a real provider accepted it.</p><button class="btn" id="flush">Send pending messages</button><table class="tbl" id="msgTable"></table></section>
+</main>
+<script src="../js/config.js"></script><script src="../js/api.js"></script><script src="ui.js"></script><script src="returns.js"></script>
+</body></html>

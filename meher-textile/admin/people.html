@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>People and production — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css">
+</head><body class="adm">
+<header class="bar"><b>Tailors, production and payroll</b><span><a href="index.html">Dashboard</a> <a href="manage.html">Manage</a> <a href="storefront.html">Customers &amp; content</a> <a href="../index.html">View shop</a></span></header>
+<main class="wrap">
+  <nav class="tabs" id="tabs"><button data-t="tailors">Tailors</button><button data-t="production">Production</button><button data-t="tpay">Tailor pay</button><button data-t="employees">Employees</button><button data-t="payroll">Payroll</button></nav>
+  <p id="msg" class="msg" role="alert"></p>
+
+  <section id="t-tailors" hidden><h2>Tailors</h2>
+    <form id="tailForm" class="mgrform"><input id="t-name" placeholder="Full name" required><input id="t-phone" placeholder="Phone (10 digits)"><input id="t-addr" placeholder="Address">
+      <label>Joining date <input id="t-join" type="date"></label><select id="t-type"><option value="per_piece">Paid per garment</option><option value="monthly">Monthly salary</option></select>
+      <input id="t-amt" type="number" step="0.01" placeholder="Rate per garment / monthly salary" required><button class="btn">Add tailor</button></form>
+    <table class="tbl" id="tailTable"></table></section>
+
+  <section id="t-production" hidden><h2>New production task</h2>
+    <form id="prodForm" class="mgrform"><input id="pr-type" placeholder="Garment type e.g. Shirt" required><input id="pr-details" placeholder="Product details"><input id="pr-qty" type="number" min="1" placeholder="Quantity" required>
+      <select id="pr-tailor"></select><label>Due date <input id="pr-due" type="date"></label><input id="pr-fabric" placeholder="Fabric needed"><input id="pr-order" type="number" placeholder="Customer order item ID (optional)"><button class="btn">Create task</button></form>
+    <table class="tbl" id="prodTable"></table>
+    <h2>Task details</h2><p id="sumLine" class="msg ok"></p><div id="measureBox"></div><table class="tbl" id="recTable"></table>
+    <h2>Production report</h2>
+    <form id="repForm" class="mgrform"><label>From <input id="rp-from" type="date"></label><label>To <input id="rp-to" type="date"></label><button class="btn">Show report</button></form>
+    <table class="tbl" id="repTailor"></table><table class="tbl" id="repDate"></table></section>
+
+  <section id="t-tpay" hidden><h2>Tailor wages</h2>
+    <form id="ledgerForm" class="mgrform"><select id="l-tailor"></select><label>Month <input id="l-month" type="month" required></label><button class="btn">Show statement</button></form>
+    <p id="ledgerLine" class="msg ok"></p><table class="tbl" id="payTable"></table>
+    <h2>Record a payment</h2>
+    <form id="tpayForm" class="mgrform"><select id="tp-kind"><option value="wage">Wage</option><option value="advance">Advance</option><option value="deduction">Deduction</option></select><input id="tp-amt" type="number" step="0.01" placeholder="Amount" required>
+      <label>Date <input id="tp-date" type="date"></label><input id="tp-method" placeholder="Method (cash, UPI)"><button class="btn">Record</button></form></section>
+
+  <section id="t-employees" hidden><h2>Employees</h2>
+    <form id="empForm" class="mgrform"><input id="e-name" placeholder="Full name" required><input id="e-phone" placeholder="Phone"><input id="e-role" placeholder="Job role" required>
+      <label>Joining date <input id="e-join" type="date"></label><input id="e-sal" type="number" step="0.01" placeholder="Monthly salary"><button class="btn">Add employee</button></form>
+    <table class="tbl" id="empTable"></table>
+    <h2>Attendance and leave</h2>
+    <form id="attForm" class="mgrform"><select id="at-emp"></select><label>Date <input id="at-date" type="date" required></label><select id="at-status"><option value="present">Present</option><option value="absent">Absent</option><option value="half_day">Half day</option><option value="leave">Leave</option></select><button class="btn">Save</button></form></section>
+
+  <section id="t-payroll" hidden><h2>Monthly payroll</h2>
+    <form id="monthForm" class="mgrform"><label>Month <input id="pm-month" type="month" required></label><button class="btn">Show month</button></form>
+    <p id="payrollLine" class="msg ok"></p>
+    <form id="salForm" class="mgrform"><select id="s-emp"></select><input id="s-ded" type="number" step="0.01" placeholder="Deductions"><input id="s-adv" type="number" step="0.01" placeholder="Advances taken"><button class="btn">Generate salary</button></form>
+    <table class="tbl" id="salTable"></table>
+    <p><label><input type="checkbox" id="leavePaid"> Leave days are paid</label> <small>(business policy; applies to salaries generated from now on)</small></p></section>
+</main>
+<script src="../js/config.js"></script><script src="../js/api.js"></script><script src="ui.js"></script><script src="people.js"></script>
+</body></html>

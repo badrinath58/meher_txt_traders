@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meher Textile Traders — Men's Clothing</title>
+<meta name="description" content="Premium men's shirts, trousers, ethnic wear and made-to-measure tailoring from Meher Textile Traders.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script src="js/boot.js"></script><link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Meher Textile Traders","description":"Men's shirts, trousers, ethnic wear and made-to-measure tailoring."}</script>
+</head><body>
+<div class="demo-bar">Demo mode: sample products only. Checkout and payments are switched off.</div>
+<header><div class="nav">
+  <div class="left">
+    <button class="icon-btn" id="menuBtn" aria-label="Open categories">☰</button>
+    <a class="logo" href="#top"><img src="assets/logo.svg" alt="" width="34"> Meher</a>
+  </div>
+  <div class="search"><input id="q" placeholder="Search shirts, jeans, jackets" autocomplete="off" aria-label="Search products"><div class="suggest" id="sug"></div></div>
+  <div class="right">
+    <a class="icon-btn" href="account.html">Profile</a>
+    <a class="icon-btn" href="me.html#wishlist">Wishlist</a>
+    <button class="icon-btn" id="cartBtn">Bag<span class="badge" id="cartCount">0</span></button>
+  </div>
+</div></header>
+
+<aside class="drawer" id="drawer"><h2>Shop by category</h2><div id="drawerLinks"></div></aside>
+<div class="scrim" id="scrim"></div>
+
+<main id="top">
+<a id="promo" class="promo" href="#latest" hidden></a>
+<div class="hero">
+  <div>
+    <h1 id="heroTitle">Cloth that fits the way you do.</h1>
+    <p>Ready-made and made-to-measure menswear, cut and stitched by our own tailors.</p>
+    <a class="btn" href="#latest">Shop the latest collection</a>
+  </div>
+  <div class="swatches" id="swatches"><div class="sw"></div><div class="sw"></div><div class="sw"></div></div>
+</div>
+
+<section id="latest"><div class="wrap"><h2>Latest collection</h2><div class="grid" data-tag="new"></div></div></section>
+<section class="alt" data-hide-empty><div class="wrap"><h2>New arrivals</h2><div class="grid" data-tag="arrivals"></div></div></section>
+<section><div class="wrap"><h2>Today's special offers</h2><div class="grid" data-tag="offer"></div></div></section>
+<section class="alt"><div class="wrap"><h2>Trending men's fashion</h2><div class="grid" data-tag="trend"></div></div></section>
+<section><div class="wrap"><h2>Best sellers</h2><div class="grid" data-tag="best"></div></div></section>
+<section class="alt" data-hide-empty><div class="wrap"><h2>Featured collections</h2><div class="grid" data-tag="featured"></div></div></section>
+<section hidden><div class="wrap"><h2>Recommended for you</h2><div class="grid" id="recommended"></div></div></section>
+<section class="alt" hidden><div class="wrap"><h2>Recently viewed</h2><div class="grid" id="recent"></div></div></section>
+<section><div class="wrap"><h2>Shop by category</h2><div class="cats" id="cats"></div><p><a class="btn" href="shop.html">Browse everything</a></p></div></section>
+<section class="alt"><div class="wrap"><h2>Customer reviews</h2><div class="grid" id="reviews"></div></div></section>
+<section><div class="wrap"><h2>Made to measure</h2><p class="placeholder">Pick "Made to measure" on any product page, enter your measurements in inches (or choose a saved profile) and our tailors stitch it for you. Please read the <a href="info.html?page=returns"><u>return and alteration policy</u></a> first.</p></div></section>
+</main>
+
+<footer id="siteFooter"></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/demo-data.js"></script><script src="js/cards.js"></script><script src="js/footer.js"></script><script src="js/main.js"></script>
+</body></html>

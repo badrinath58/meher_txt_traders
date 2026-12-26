@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Reports and finance — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css">
+</head><body class="adm">
+<header class="bar"><b>Reports and finance</b><span><a href="index.html">Dashboard</a> <a href="orders.html">Orders</a> <a href="returns.html">Returns</a> <a href="manage.html">Manage</a> <a href="people.html">People</a> <a href="storefront.html">Customers &amp; content</a> <a href="../index.html">View shop</a></span></header>
+<main class="wrap">
+  <nav class="tabs" id="tabs"><button data-t="charts">Charts</button><button data-t="reports">Reports and export</button><button data-t="finance" class="su">Finance</button><button data-t="expenses" class="su">Expenses</button><button data-t="audit" class="su">Audit log</button></nav>
+  <form id="range" class="mgrform"><label>From <input id="from" type="date"></label><label>To <input id="to" type="date"></label><button class="btn">Apply dates</button></form>
+  <p id="msg" class="msg" role="alert"></p>
+
+  <section id="t-charts" hidden><div class="chartgrid" id="grid"></div></section>
+
+  <section id="t-reports" hidden><div class="mgrform"><select id="r-name"></select><select id="r-group"><option value="day">By day</option><option value="week">By week</option><option value="month">By month</option><option value="year">By year</option></select>
+    <button class="btn" id="r-show">Show</button><button class="btn ghost" id="r-csv">Download CSV</button></div><table class="tbl" id="rTable"></table></section>
+
+  <section id="t-finance" hidden><div class="mgrform"><select id="f-period"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option><option value="yearly">Yearly</option></select>
+    <label>Any date in the period <input id="f-date" type="date"></label><button class="btn" id="f-show">Show statement</button><button class="btn ghost" id="f-csv">Download CSV</button><button class="btn ghost" id="f-gst">GST summary (CSV)</button></div>
+    <p class="msg ok">Management summary of money in and out (cash basis), taxes and what is still owed. Simulated payments are left out. It does not replace your accountant's books.</p><table class="tbl" id="fTable"></table></section>
+
+  <section id="t-expenses" hidden><h2>Add an expense</h2><form id="expForm" class="mgrform"><select id="e-cat"></select><input id="e-amt" type="number" step="0.01" placeholder="Amount" required><label>Date <input id="e-date" type="date" required></label><input id="e-desc" placeholder="Description (rent, courier bill...)"><button class="btn">Add expense</button></form>
+    <p class="msg ok">Courier charges and payment gateway fees are entered here from your bills or statements (they are not fetched automatically). Wages, salaries, merchant payments and refunds are already tracked elsewhere.</p><table class="tbl" id="eTable"></table></section>
+
+  <section id="t-audit" hidden><div class="mgrform"><input id="a-action" placeholder="Action contains (e.g. login, refund)"><select id="a-type"><option value="">All actors</option><option value="user">Staff</option><option value="customer">Customers</option><option value="system">System</option></select>
+    <button class="btn" id="a-show">Search</button><button class="btn ghost" id="a-csv">Download CSV</button></div><table class="tbl" id="aTable"></table><p><button class="btn ghost" id="a-prev">Newer</button> <button class="btn ghost" id="a-next">Older</button> <span id="a-page"></span></p></section>
+</main>
+<script src="../js/config.js"></script><script src="../js/api.js"></script><script src="ui.js"></script><script src="charts.js"></script><script src="reports.js"></script>
+</body></html>

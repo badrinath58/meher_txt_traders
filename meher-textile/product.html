@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script src="js/boot.js"></script><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/product.css">
+</head><body>
+<div class="demo-bar">Demo mode: sample product data. Cart, wishlist and checkout are not saved yet.</div>
+<header><div class="nav">
+  <div class="left"><a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="34"> Meher</a></div>
+  <div></div>
+  <div class="right"><a class="icon-btn" href="account.html">Account</a><a class="icon-btn" href="index.html">Home</a><button class="icon-btn" id="cartBtn">Bag<span class="badge" id="cartCount">0</span></button></div>
+</div></header>
+
+<main class="wrap pdp" id="pdp">
+  <!-- Gallery: thumbnails + zoomable main image -->
+  <div class="gallery">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="zoom" id="zoom" aria-label="Product photo. Hover or touch to zoom."></div>
+  </div>
+  <!-- Buying panel: everything below is filled from the product object -->
+  <div class="buy">
+    <p class="crumb" id="crumb"></p>
+    <h1 id="name"></h1>
+    <p class="rate" id="rate"></p>
+    <p class="price" id="price"></p>
+    <p class="sku" id="sku"></p>
+
+    <h3>Colour: <span id="colorName"></span></h3><div class="opts" id="colors"></div>
+    <h3>Size <a href="info.html?page=size-guide" target="_blank" rel="noopener" class="small">Size guide</a></h3><div class="opts" id="sizes"></div>
+    <p id="stockMsg" class="stock"></p>
+
+    <label class="toggle"><input type="checkbox" id="mtm"> Made to measure (stitched for you)</label>
+    <div id="mtmBox" hidden>
+      <div class="mgrid" id="mFields"></div>
+      <label>Preferred fit <select id="fit"><option>Slim</option><option selected>Regular</option><option>Relaxed</option></select></label>
+      <label>Tailoring notes <textarea id="notes" rows="2" placeholder="Collar style, cuff, length changes"></textarea></label>
+      <label>Reference photos (optional, up to 3) <input id="m-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+      <p class="policy">Made-to-measure items have their own return and alteration policy. It is shown again before checkout.</p>
+    </div>
+
+    <div class="qtyrow"><div class="qty"><button id="minus" aria-label="Less">−</button><span id="qty">1</span><button id="plus" aria-label="More">+</button></div></div>
+    <div class="actions">
+      <button class="btn" id="addCart">Add to cart</button>
+      <button class="btn ghost" id="buyNow">Buy now</button>
+      <button class="btn ghost" id="wish" aria-pressed="false">♡ Wishlist</button>
+    </div>
+
+    <div class="pin"><h3>Delivery</h3>
+      <div><input id="pin" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN code" aria-label="PIN code"><button class="btn" id="pinBtn">Check</button></div>
+      <p id="pinMsg"></p></div>
+  </div>
+
+  <section class="full"><h2>Description</h2><p id="desc" class="desc"></p>
+    <p>Not sure of your size? See the <a href="info.html?page=size-guide" target="_blank" rel="noopener"><u>size guide</u></a>.</p>
+  </section>
+  <section class="full"><h2>Ratings and reviews</h2><div id="reviews"></div>
+    <p><button class="btn ghost" id="revBtn" type="button">Write a review</button> <small>Only customers who received this product can review it.</small></p>
+    <form id="revForm" class="cform" hidden><select id="rv-stars"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+      <textarea id="rv-text" rows="3" maxlength="1000" placeholder="Tell others about the fit and fabric"></textarea><button class="btn">Send review</button></form><p id="revMsg" class="msg"></p></section>
+  <section class="full" id="relSec" hidden><h2>You may also like</h2><div class="grid" id="related"></div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="js/config.js"></script><script src="js/demo-data.js"></script><script src="js/product-data.js"></script><script src="js/api.js"></script><script src="js/cards.js"></script><script src="js/fabric3d.js"></script><script src="js/product.js"></script>
+</body></html>

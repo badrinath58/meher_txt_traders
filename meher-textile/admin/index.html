@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff sign in — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css">
+</head><body class="adm">
+<!-- Sign-in card -->
+<main id="loginView" class="login">
+  <img src="../assets/logo.svg" alt="MT" width="48">
+  <h1>Staff sign in</h1>
+  <form id="loginForm">
+    <label>Email <input type="email" id="email" required autocomplete="username"></label>
+    <label>Password <input type="password" id="password" required autocomplete="current-password"></label>
+    <button class="btn">Sign in</button>
+    <p id="loginMsg" class="msg" role="alert"></p>
+  </form>
+  <!-- Step 2 (only if two-factor sign-in is on): the 6-digit code from the authenticator app, or a recovery code -->
+  <form id="twoForm" hidden><p>Enter the 6-digit code from your authenticator app (or a recovery code).</p>
+    <label>Code <input id="twoCode" inputmode="numeric" autocomplete="one-time-code" required></label><button class="btn">Verify</button></form>
+</main>
+<!-- Dashboard: cards are filled from /api/admin/dashboard -->
+<div id="dashView" hidden>
+  <header class="bar"><b id="who"></b><span><a href="manage.html">Manage</a> <a href="people.html">People</a> <a href="orders.html">Orders</a> <a href="returns.html">Returns</a> <a href="reports.html">Reports</a> <a href="storefront.html">Customers &amp; content</a> <a href="../index.html">View shop</a> <button class="icon-btn" id="logout">Sign out</button></span></header>
+  <main class="wrap">
+    <h2>Business overview</h2>
+    <p id="dashMsg" class="msg"></p>
+    <div id="alerts"></div>
+    <section id="secSection"><h2>Two-factor sign-in</h2><p id="secLine" class="msg ok"></p><button class="btn ghost" id="secBtn"></button><div id="secBox"></div></section>
+    <div class="cards" id="cards"></div>
+    <section id="mgrSection" hidden>
+      <h2>Managers</h2>
+      <form id="mgrForm" class="mgrform">
+        <input id="mName" placeholder="Full name" required><input id="mEmail" type="email" placeholder="Email" required>
+        <input id="mPass" type="password" placeholder="Password (12+ characters)" required minlength="12" autocomplete="new-password">
+        <button class="btn">Add manager</button>
+      </form>
+      <p id="mgrMsg" class="msg"></p>
+      <table class="tbl" id="mgrTable"></table>
+    </section>
+  </main>
+</div>
+<script src="../js/config.js"></script><script src="../js/api.js"></script><script src="admin.js"></script>
+</body></html>

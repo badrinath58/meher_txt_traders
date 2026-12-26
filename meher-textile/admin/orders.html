@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Orders — Meher Textile Traders</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css">
+</head><body class="adm">
+<header class="bar"><b>Orders, coupons and settings</b><span><a href="index.html">Dashboard</a> <a href="manage.html">Manage</a> <a href="people.html">People</a> <a href="storefront.html">Customers &amp; content</a> <a href="../index.html">View shop</a></span></header>
+<main class="wrap">
+  <nav class="tabs" id="tabs"><button data-t="orders">Orders</button><button data-t="coupons">Coupons</button><button data-t="sales">Scheduled sales</button><button data-t="settings">Settings</button></nav>
+  <p id="msg" class="msg" role="alert"></p>
+  <section id="t-orders" hidden>
+    <form id="searchForm" class="mgrform"><input id="q" placeholder="Search order number, customer name or email"><select id="st"><option value="">All statuses</option><option>placed</option><option>payment_confirmed</option><option>processing</option><option>packing</option><option>dispatched</option><option>in_transit</option><option>out_for_delivery</option><option>delivered</option><option>cancelled</option></select><button class="btn">Search</button></form>
+    <table class="tbl" id="ordTable"></table><div id="detail"></div></section>
+  <section id="t-coupons" hidden><h2>Coupons</h2>
+    <form id="coupForm" class="mgrform"><input id="cp-code" placeholder="CODE" required><select id="cp-type"><option value="percent">Percent off</option><option value="flat">Flat amount off</option></select><input id="cp-val" type="number" step="0.01" placeholder="Value" required>
+      <input id="cp-min" type="number" step="0.01" placeholder="Minimum order"><input id="cp-max" type="number" placeholder="Max uses (blank = unlimited)"><label>Ends <input id="cp-end" type="datetime-local"></label><button class="btn">Add coupon</button></form>
+    <h2>Gift vouchers</h2><p class="msg ok">A voucher is a code with a balance (switch on <b>gift_vouchers_enabled</b> in Settings first). Customers type it in the bag like a coupon; the balance goes down as it is used, and comes back if the order is cancelled. Treat vouchers like cash: share the code only with the buyer. Ask your accountant how GST applies to vouchers.</p>
+    <p><button class="btn ghost" id="vouProd" type="button">Create the "Gift voucher" product for the shop</button> <small>Customers can then buy vouchers online (paid online only; the code is sent when payment is confirmed; valid 12 months; never discounted).</small></p>
+    <form id="vouForm" class="mgrform"><input id="vo-val" type="number" step="0.01" min="1" placeholder="Value (₹)" required><label>Expires <input id="vo-end" type="datetime-local"></label><button class="btn">Issue voucher</button></form>
+    <table class="tbl" id="coupTable"></table></section>
+  <section id="t-sales" hidden><h2>Scheduled sales</h2><p class="msg ok">A percentage off for a period, for the whole shop or one category. Customers see and pay the lower price while it runs, and it ends by itself. Times are the shop's local time. If two sales overlap, the bigger discount applies. Coupons still work on top.</p>
+    <form id="saleForm" class="mgrform"><input id="sl-name" placeholder="Sale name e.g. Diwali sale" required><input id="sl-pct" type="number" step="0.01" min="1" max="90" placeholder="Percent off" required><select id="sl-cat"></select>
+      <label>Starts <input id="sl-start" type="datetime-local" required></label><label>Ends <input id="sl-end" type="datetime-local" required></label><button class="btn">Schedule sale</button></form><table class="tbl" id="saleTable"></table></section>
+  <section id="t-settings" hidden><h2>Business settings</h2><p class="msg ok">Delivery charge, free-delivery limit, COD switch (0 or 1), tax mode, invoice details. Used by checkout and invoices.</p><p id="intLine" class="msg ok"></p><h2>Payments needing attention</h2><p class="msg ok">Late, duplicate or mismatched online payments. Refunds for these are handled in Phase 8.</p><table class="tbl" id="attTable"></table><h2>Settings</h2><table class="tbl" id="setTable"></table></section>
+</main>
+<script src="../js/config.js"></script><script src="../js/api.js"></script><script src="ui.js"></script><script src="orders.js"></script>
+</body></html>
